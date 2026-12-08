@@ -1,0 +1,16 @@
+name: smoke
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: SMOKE.md has no empty lines after the header
+        env:
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/${GH_REPO}/${HEAD_SHA}/SMOKE.md" -H "Authorization: Bearer ${{ github.token }}" -o SMOKE.md
+          tail -n +3 SMOKE.md | grep -qx '' && { echo "empty line found"; exit 1; } || echo ok
