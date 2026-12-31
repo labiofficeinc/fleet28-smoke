@@ -4,6 +4,6 @@ Practice repo for the fleet28 runner. Nothing here is real: no code, no secrets,
 
 The runner's first jobs work on the issues in this repository to prove the pipeline end to end.
 
-A deliberate typo for issue 3: teh runner fixes this word.
+A deliberate typo for issue 3: the runner fixes this word.
 
 ## Heading for issue 5
